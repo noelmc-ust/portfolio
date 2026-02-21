@@ -1,0 +1,17 @@
+---
+export interface Props {
+  title: string;
+  desc: string;
+  tags: string[];
+  href?: string;
+}
+const { title, desc, tags, href } = Astro.props as Props;
+---
+<article class="card p-5 reveal">
+  <h4 class="font-semibold text-lg">{title}</h4>
+  <p class="text-slate-400 mt-1">{desc}</p>
+  <div class="flex gap-2 mt-3 text-xs flex-wrap">
+    {tags.map(t => <span class="px-2 py-1 rounded-full border border-slate-700">{t}</span>)}
+  </div>
+  {href && <div class="mt-4"><a class="btn" href={href} target="_blank" rel="noopener">View Project</a></div>}
+</article>

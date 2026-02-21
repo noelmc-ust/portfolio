@@ -1,0 +1,123 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+---
+<link rel="stylesheet" href="/src/styles/global.css" />
+<Navbar />
+
+<!-- Background Orbs -->
+<div class="orb -z-10 -top-32 -left-20 absolute"></div>
+<div class="orb -z-10 -bottom-40 -right-24 absolute"></div>
+
+<main class="container">
+  <!-- Hero -->
+  <section id="hero" class="py-14">
+    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight reveal">
+      Full-Stack minded. User-focused. Always learning.
+    </h2>
+    <p class="text-slate-400 mt-3 max-w-2xl reveal" style="animation-delay:.1s">
+      I enjoy building end-to-end web solutions and turning complex ideas into simple, maintainable products.
+    </p>
+    <div class="flex gap-3 mt-6 reveal" style="animation-delay:.2s">
+      <a href="#projects" class="btn btn-primary">See Projects</a>
+      <a href="#about" class="btn btn-secondary">Learn more</a>
+    </div>
+    <div class="flex flex-wrap gap-4 mt-6 text-sm reveal" style="animation-delay:.3s">
+      <a href="https://github.com/Noel9812" target="_blank" class="hover:text-cyan-300">GitHub</a>
+      <a href="https://noel9812.github.io/" target="_blank" class="hover:text-cyan-300">Portfolio</a>
+      <a href="https://www.linkedin.com/in/noel-mathews-613ab3235" target="_blank" class="hover:text-cyan-300">LinkedIn</a>
+      <a href="https://www.instagram.com/_.nooel" target="_blank" class="hover:text-cyan-300">Instagram</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="card p-6">
+    <h3 class="text-xl font-bold">About Me</h3>
+    <p class="text-slate-300 mt-2">
+      I'm a dedicated full-stack learner passionate about crafting seamless digital experiences that are functional,
+      performant, and user-focused. I like designing responsive UIs, building reliable APIs, and deploying to the cloud.
+    </p>
+    <ul class="list-disc list-inside text-slate-400 mt-3">
+      <li>Currently exploring full-stack React applications with modern backends</li>
+      <li>Learning: advanced React patterns, microservices, scalable databases</li>
+      <li>Ask me about: full-stack development, REST APIs, deployment</li>
+      <li>Goal: become an expert React developer and ship end-to-end products</li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="card p-6 mt-6">
+    <h3 class="text-xl font-bold">Skills</h3>
+    <div class="flex flex-wrap gap-2 mt-3 text-sm">
+      <span class="px-3 py-1 rounded-full border border-slate-700">HTML5</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">CSS3</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">JavaScript</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">TypeScript</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">React</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Tailwind</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Python</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Flask</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">REST APIs</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Git</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Firebase</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Data Analytics</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Cyber Security</span>
+      <span class="px-3 py-1 rounded-full border border-slate-700">Machine Learning</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="card p-6 mt-6">
+    <h3 class="text-xl font-bold mb-3">Featured Projects</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <ProjectCard
+        title="Gitzzeria - Canteen Management Platform"
+        desc="Cashless canteen with real-time tracking, role access, dashboards, and Razorpay."
+        tags={["React","TypeScript","Firebase","Tailwind"]}
+        href="https://gitzzeria.vercel.app"
+      />
+      <ProjectCard
+        title="RNIDS - Real-time Network Intrusion Detection"
+        desc="Python + ML backend with live threat monitoring and REST APIs."
+        tags={["Python","Flask","Scikit-learn","Firebase"]}
+        href="https://github.com/Noel9812/RNIDS"
+      />
+      <ProjectCard
+        title="Guardia - Women Safety App"
+        desc="Detects emergencies, shares location, and works offline with secure storage."
+        tags={["Dart","Flutter"]}
+        href="https://github.com/Noel9812/Guardia"
+      />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="card p-6 mt-6">
+    <h3 class="text-xl font-bold">Contact</h3>
+    <p class="text-slate-300 mt-2">Want to collaborate or just say hi?</p>
+    <div class="flex flex-wrap gap-3 mt-3">
+      <a href="mailto:noel.mathews@example.com" class="btn btn-primary">Email</a>
+      <a href="https://github.com/Noel9812" class="btn" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/noel-mathews-613ab3235" class="btn" target="_blank">LinkedIn</a>
+      <a href="https://noel9812.github.io/" class="btn" target="_blank">Website</a>
+    </div>
+  </section>
+</main>
+
+<Footer />
+
+<script>
+  // Simple staggered reveal without special characters
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationDelay = (Array.from(els).indexOf(e.target) * 80) + 'ms';
+        e.target.classList.add('animate-fade-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>

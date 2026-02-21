@@ -1,0 +1,23 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<header class="sticky top-0 z-50 backdrop-blur bg-slate-900/75 border-b border-slate-800">
+  <div class="container py-3 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-10 h-10 grid place-items-center font-black text-cyan-300 rounded-md border border-slate-700 bg-slate-900 animate-float-slow">NM</div>
+      <div>
+        <h1 class="text-lg font-bold">Noel Mathews <span class="text-slate-400 text-sm">(he/him)</span></h1>
+        <p class="text-slate-400 text-xs">Web | ML | Security | Analytics</p>
+      </div>
+    </a>
+    <nav class="hidden md:flex gap-5 text-sm">
+      {links.map(l => <a href={l.href} class="hover:text-cyan-300">{l.label}</a>)}
+      <a href="#contact" class="btn btn-primary">Contact</a>
+    </nav>
+  </div>
+</header>
